@@ -538,6 +538,25 @@ img {
     gap: 50px;
     align-items: center;
 }
+
+/* Responsividade do formulário de contato */
+@media (max-width: 768px) {
+    .contato-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .contato-info {
+        text-align: center;
+    }
+    
+    .contato-info .info-item {
+        justify-content: center;
+    }
+    
+    .contato-form {
+        margin-top: 30px;
+    }
+}
 .contato-info h2 {
     font-family: var(--fonte-titulo);
     font-size: 2rem;
@@ -546,7 +565,7 @@ img {
 }
 .info-item {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 20px;
     margin-bottom: 20px;
 }
@@ -554,6 +573,7 @@ img {
     font-size: 1.8rem;
     width: 40px;
     text-align: center;
+    padding-top: 5px;
 }
 .info-item h4 {
     font-family: var(--fonte-titulo);
@@ -565,6 +585,7 @@ img {
     font-size: 1rem;
     font-weight: 400;
     margin: 0;
+    line-height: 1.4;
 }
 
 .contato-form {
@@ -670,7 +691,23 @@ img {
 }
 
 .footer-col .social-links a:hover {
-    color: var(--cor-primaria);
+    color: #4267B2; /* Cor padrão */
+}
+
+.footer-col .social-links a[href*="facebook"]:hover {
+    color: #4267B2; /* Azul do Facebook */
+}
+
+.footer-col .social-links a[href*="twitter"]:hover {
+    color: #1DA1F2; /* Azul claro do Twitter */
+}
+
+.footer-col .social-links a[href*="instagram"]:hover {
+    color: #E1306C; /* Rosa do Instagram */
+}
+
+.footer-col .social-links a[href*="youtube"]:hover {
+    color: #FF0000; /* Vermelho do YouTube */
 }
 
 .footer-bar {
@@ -691,4 +728,30 @@ img {
 
 .footer-bar a:hover {
     color: var(--cor-primaria);
+}
+
+/* Estilos da lista de contatos no footer */
+.contact-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.contact-list li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.contact-list i {
+    width: 20px;
+    color: var(--cor-primaria);
+    margin-top: 5px; /* Ajusta o alinhamento vertical do ícone */
+}
+
+.contact-list span {
+    flex: 1;
+    line-height: 1.4; /* Melhora o espaçamento do texto */
+    display: block; /* Garante que o texto quebre corretamente */
 }
