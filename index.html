@@ -47,18 +47,21 @@
 
     <header class="main-header">
         <div class="container">
-            <a class="logo" href="/Home/Index">
+            <a class="logo" href="/home" data-router="true">
                 <img src="pipr-logo-font-760x250.png" alt="Logo PIPR">
             </a>
+            <button class="nav-toggle" aria-label="Abrir menu">
+                <i class="fas fa-bars"></i>
+            </button>
             <nav class="main-nav">
                 <ul>
                     <li>
                         <a href="#">Igreja</a>
                         <ul class="dropdown">
-                            <li><a href="/Home/Historia">História</a></li>
-                            <li><a href="/Home/Lideranca">Liderança</a></li>
-                            <li><a href="/Home/Boletins">Boletins</a></li>
-                            <li><a href="/Home/Documentos">Documentos</a></li>
+                            <li><a href="/historia" data-router="true">História</a></li>
+                            <li><a href="/lideranca" data-router="true">Liderança</a></li>
+                            <li><a href="/boletins" data-router="true">Boletins</a></li>
+                            <li><a href="/documentos" data-router="true">Documentos</a></li>
                         </ul>
                     </li>
                     <li><a href="/Home/Missoes">Missões</a></li>
@@ -132,7 +135,7 @@
                     <a href="/Home/Lideranca" class="button">Todos os Líderes</a>
                 </div>
                 <div class="col-complementar">
-                    <div class="pastor-grid">
+                        <div class="pastor-grid">
                         <article class="pastor-card">
                             <img src="https://adm.primeiraigreja.org.br//Content/imagens/arquivos-cadastrados/pastorespiprPrClaudio01_rfnnlpf3.jpg" alt="Rev. Cláudio Henrique Albuquerque">
                             <div class="pastor-info">
@@ -144,6 +147,7 @@
                                 </div>
                             </div>
                         </article>
+                            <!-- Additional leader cards will navigate to /lideres when clicked (handled in index.js) -->
                         <article class="pastor-card">
                             <img src="https://adm.primeiraigreja.org.br//Content/imagens/arquivos-cadastrados/pastorespiprPrMano01_1fh1m1sp.jpg" alt="Rev. Luciano Nascimento">
                             <div class="pastor-info">
@@ -385,31 +389,6 @@
     <a href="#" class="scroll-to-top"><i class="fas fa-chevron-up"></i></a>
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script>
-        window.addEventListener('load', function() {
-            document.getElementById('preloader').style.display = 'none';
-        });
-
-        new Swiper('.hero-swiper', {
-            loop: true,
-            autoplay: {
-                delay: 5000,
-                disableOnInteraction: false,
-            },
-            pagination: {
-                el: '.swiper-pagination',
-                clickable: true,
-            },
-            navigation: {
-                nextEl: '.swiper-button-next',
-                prevEl: '.swiper-button-prev',
-            },
-            effect: 'fade',
-            fadeEffect: {
-                crossFade: true
-            }
-        });
-    </script>
 
     <!-- Schema.org markup para organização religiosa -->
     <script type="application/ld+json">
@@ -465,12 +444,8 @@
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
-    </script>
+
+    <script src="index.js"></script>
 
     </body>
 </html>

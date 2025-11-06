@@ -284,6 +284,79 @@ img {
     background: var(--cor-primaria) !important;
 }
 
+/* Mobile & Responsive adjustments */
+/* Navigation toggle */
+.nav-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--cor-titulo);
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+/* Mobile menu hidden by default */
+.main-nav {
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+.main-nav.open {
+    /* Toggle hook for JS: keep pointer-events available by default */
+    pointer-events: auto;
+}
+
+@media (max-width: 1024px) {
+    .hero-swiper { height: 50vh; }
+    .slide-content h1 { font-size: 2.2rem; }
+    .slide-content p { font-size: 1rem; }
+}
+
+@media (max-width: 768px) {
+    /* header */
+    .main-header .container { display: flex; align-items: center; gap: 10px; }
+    .nav-toggle { display: block; }
+    .main-nav { position: absolute; top: 64px; left: 0; right: 0; background: var(--cor-branca); max-height: 0; overflow: hidden; opacity: 0; z-index: 9999; box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+    .main-nav.open { max-height: 500px; opacity: 1; }
+    .main-nav ul { flex-direction: column; padding: 15px; gap: 0; }
+    .main-nav ul li a { padding: 12px 16px; border-radius: 6px; }
+
+    /* Hero and slides */
+    .hero-swiper { height: 50vh; }
+    .slide-content h1 { font-size: 1.8rem; }
+    .slide-content p { font-size: 0.95rem; }
+
+    /* Grids stack */
+    .pastor-grid { grid-template-columns: 1fr; }
+    .boletim-grid { grid-template-columns: 1fr; }
+    .agenda-grid { grid-template-columns: 1fr; }
+
+    /* Contact section stacks (info above, form below) - already applied, ensure inputs full width */
+    .contato-form { width: 100%; padding: 30px; }
+    .contato-form input, .contato-form textarea { font-size: 0.95rem; }
+
+    /* Footer columns stack */
+    .footer-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+    .slide-content h1 { font-size: 1.4rem; }
+    .slide-content p { font-size: 0.9rem; }
+    .nav-toggle { font-size: 1.2rem; }
+    .main-header .logo img { width: 120px; }
+    .contato-form { padding: 20px; }
+}
+
+/* Prevent body scroll when mobile nav open */
+body.nav-open {
+    overflow: hidden;
+}
+
 /* Seção Sobre */
 .leia-mais {
     font-weight: 700;

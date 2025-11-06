@@ -1,0 +1,11 @@
+{
+  "name": "pagina-teste-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node spa-server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
